@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎓 Student Performance Predictor</h1>
+        <p class="subtitle">Predict whether a student will Pass or Fail</p>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-group">
+                <label>Select Model:</label>
+                <select name="model_choice">
+                    <option value="Logistic Regression">Logistic Regression</option>
+                    <option value="Decision Tree">Decision Tree</option>
+                    <option value="Random Forest" selected>Random Forest</option>
+                    <option value="SVM">SVM</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Absences (0-93):</label>
+                <input type="number" name="absences" min="0" max="93" required>
+            </div>
+
+            <div class="form-group">
+                <label>Past Failures (0-4):</label>
+                <input type="number" name="failures" min="0" max="4" required>
+            </div>
+
+            <div class="form-group">
+                <label>Age (15-22):</label>
+                <input type="number" name="age" min="15" max="22" required>
+            </div>
+
+            <div class="form-group">
+                <label>Go Out with Friends (1=Low, 5=High):</label>
+                <input type="number" name="goout" min="1" max="5" required>
+            </div>
+
+            <div class="form-group">
+                <label>Health Status (1=Bad, 5=Excellent):</label>
+                <input type="number" name="health" min="1" max="5" required>
+            </div>
+
+            <button type="submit">Predict</button>
+
+        </form>
+
+       {% if prediction %}
+        <div class="result">
+            <h2>Prediction: {{ prediction }}</h2>
+            <p>Model Used: <strong>{{ selected_model }}</strong></p>
+            <p>Model Accuracy: <strong>{{ accuracy }}</strong></p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
